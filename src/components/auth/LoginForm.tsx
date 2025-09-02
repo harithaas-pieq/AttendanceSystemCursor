@@ -123,7 +123,8 @@ export function LoginForm({ onSwitchToSignup }: LoginFormProps) {
               <h3 className="text-sm font-medium text-blue-800 mb-2">Demo Accounts:</h3>
               <div className="text-xs text-blue-700 space-y-1">
                 <div><strong>Admin:</strong> admin@company.com / admin123</div>
-                <div><strong>Manager:</strong> manager@company.com / manager123</div>
+                <div><strong>Employee:</strong> john.doe@company.com / employee123</div>
+                <div><strong>Employee:</strong> jane.smith@company.com / employee123</div>
               </div>
             </div>
           </div>

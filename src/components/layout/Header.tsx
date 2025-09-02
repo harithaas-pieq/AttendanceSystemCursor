@@ -30,41 +30,43 @@ export function Header({ currentView, onNavigate, selectedEmployee }: HeaderProp
           </div>
 
           <div className="flex items-center space-x-4">
-            <nav className="flex space-x-2">
-              <button
-                onClick={() => onNavigate('dashboard')}
-                className={`flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                  currentView === 'dashboard'
-                    ? 'bg-primary-100 text-primary-700 shadow-sm'
-                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
-                }`}
-              >
-                <BarChart3 className="h-4 w-4 mr-2" />
-                Dashboard
-              </button>
-              
-              <button
-                onClick={() => onNavigate('employees')}
-                className={`flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                  currentView === 'employees'
-                    ? 'bg-primary-100 text-primary-700 shadow-sm'
-                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
-                }`}
-              >
-                <Users className="h-4 w-4 mr-2" />
-                Employees
-              </button>
-              
-              {currentView === 'attendance' && (
+            {user?.role === 'admin' && (
+              <nav className="flex space-x-2">
                 <button
                   onClick={() => onNavigate('dashboard')}
-                  className="flex items-center px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100"
+                  className={`flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    currentView === 'dashboard'
+                      ? 'bg-blue-100 text-blue-700 shadow-sm'
+                      : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
+                  }`}
                 >
-                  <ArrowLeft className="h-4 w-4 mr-2" />
-                  Back to Dashboard
+                  <BarChart3 className="h-4 w-4 mr-2" />
+                  Dashboard
                 </button>
-              )}
-            </nav>
+                
+                <button
+                  onClick={() => onNavigate('employees')}
+                  className={`flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    currentView === 'employees'
+                      ? 'bg-blue-100 text-blue-700 shadow-sm'
+                      : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
+                  }`}
+                >
+                  <Users className="h-4 w-4 mr-2" />
+                  Employees
+                </button>
+                
+                {currentView === 'attendance' && (
+                  <button
+                    onClick={() => onNavigate('dashboard')}
+                    className="flex items-center px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100"
+                  >
+                    <ArrowLeft className="h-4 w-4 mr-2" />
+                    Back to Dashboard
+                  </button>
+                )}
+              </nav>
+            )}
 
             {/* User Menu */}
             <div className="flex items-center space-x-3 border-l border-gray-200 pl-4">

@@ -75,11 +75,21 @@ const mockUsers: (User & { password: string })[] = [
   },
   {
     id: '2', 
-    email: 'manager@company.com',
-    password: 'manager123',
-    firstName: 'Manager',
-    lastName: 'User',
-    role: 'manager'
+    email: 'john.doe@company.com',
+    password: 'employee123',
+    firstName: 'John',
+    lastName: 'Doe',
+    role: 'employee',
+    empId: 'EMP001'
+  },
+  {
+    id: '3', 
+    email: 'jane.smith@company.com',
+    password: 'employee123',
+    firstName: 'Jane',
+    lastName: 'Smith',
+    role: 'employee',
+    empId: 'EMP002'
   }
 ]
 
@@ -124,17 +134,32 @@ export function AuthProvider({ children }: AuthProviderProps) {
       return false
     }
     
-    // Create new user
+    // Generate employee ID for new employee
+    const existingEmpIds = mockUsers
+      .filter(u => u.role === 'employee' && u.empId)
+      .map(u => u.empId!)
+      .sort()
+    
+    const lastEmpId = existingEmpIds[existingEmpIds.length - 1]
+    const nextEmpNumber = lastEmpId ? parseInt(lastEmpId.substring(3)) + 1 : 1
+    const empId = `EMP${nextEmpNumber.toString().padStart(3, '0')}`
+    
+    // Create new employee user
     const newUser: User = {
       id: crypto.randomUUID(),
       email: data.email,
       firstName: data.firstName,
       lastName: data.lastName,
-      role: 'employee'
+      role: 'employee',
+      empId
     }
     
     // Add to mock users (in real app, this would be API call)
     mockUsers.push({ ...newUser, password: data.password })
+    
+    // Auto-create employee record in the system
+    // This would trigger creation in the AppContext employee list
+    // For now, we'll handle this in the AppContext
     
     dispatch({ type: 'SIGNUP_SUCCESS', payload: newUser })
     localStorage.setItem('user', JSON.stringify(newUser))

@@ -1,5 +1,6 @@
-import { createContext, useContext, useReducer, ReactNode } from 'react'
+import { createContext, useContext, useReducer, ReactNode, useEffect } from 'react'
 import { Employee, AttendanceRecord } from '../types'
+import { useAuth } from './AuthContext'
 
 interface AppState {
   employees: Employee[]

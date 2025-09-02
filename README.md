@@ -34,12 +34,30 @@ A comprehensive, modern attendance management system built with React 19, Vite, 
   - Notes and comments for each record
   - Historical attendance viewing
 
-### 🔐 Authentication & Security
-- ✅ **User Authentication**
-  - Secure login/signup system
-  - Role-based access (Admin, Manager, Employee)
+### 🔐 Role-Based Authentication System
+- ✅ **Two Distinct User Roles**
+  - **Admin**: Full system access with dashboard and employee management
+  - **Employee**: Limited access to personal check-in/check-out functionality
+
+- ✅ **Admin Panel Features**
+  - Comprehensive dashboard with attendance statistics
+  - Complete employee CRUD operations (Create, Read, Update, Delete)
+  - View all employee check-ins and check-outs
+  - Department-wise employee organization
+  - Real-time attendance monitoring
+
+- ✅ **Employee Panel Features**
+  - Auto-creation of employee record on first-time sign-in
+  - Simple check-in/check-out interface
+  - Personal attendance history (last 7 days)
+  - Real-time status updates
+  - No access to other employees' data or admin features
+
+- ✅ **Security & Access Control**
+  - Role-based routing and interface rendering
+  - Automatic employee ID generation (EMP001, EMP002, etc.)
   - Session management with localStorage
-  - Demo accounts for testing
+  - Secure separation of admin and employee functionalities
 
 ### 🎨 Advanced Features
 - 📊 **Smart Calculations**

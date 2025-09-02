@@ -45,7 +45,8 @@ export interface User {
   email: string
   firstName: string
   lastName: string
-  role: 'admin' | 'manager' | 'employee'
+  role: 'admin' | 'employee'
+  empId?: string // Only for employees
 }
 
 export interface LoginFormData {

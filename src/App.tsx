@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { AppProvider } from './context/AppContext'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import { Header } from './components/layout/Header'
-import { Dashboard } from './components/dashboard/Dashboard'
+import { AdminDashboard } from './components/admin/AdminDashboard'
+import { EmployeePanel } from './components/employee/EmployeePanel'
 import { EmployeeList } from './components/employees/EmployeeList'
 import { EmployeeForm } from './components/employees/EmployeeForm'
 import { AttendanceList } from './components/attendance/AttendanceList'
@@ -12,7 +13,7 @@ import { SignupForm } from './components/auth/SignupForm'
 import { Employee, AttendanceRecord } from './types'
 import { getCurrentTime, getCurrentDate } from './utils/attendance'
 
-type View = 'dashboard' | 'employees' | 'attendance'
+type AdminView = 'dashboard' | 'employees' | 'attendance'
 
 interface ModalState {
   employeeForm: { isOpen: boolean; employee?: Employee }
@@ -35,18 +36,47 @@ function AuthenticatedApp() {
 }
 
 function AppContent() {
-  const [currentView, setCurrentView] = useState<View>('dashboard')
+  const { user } = useAuth()
+  const [currentView, setCurrentView] = useState<AdminView>('dashboard')
   const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(null)
   const [modals, setModals] = useState<ModalState>({
     employeeForm: { isOpen: false },
     attendanceForm: { isOpen: false }
   })
 
-  function handleNavigate(view: View) {
+  function handleNavigate(view: AdminView) {
     setCurrentView(view)
     if (view === 'dashboard' || view === 'employees') {
       setSelectedEmployee(null)
     }
+  }
+
+  // Render appropriate interface based on user role
+  if (user?.role === 'employee') {
+    return (
+      <div className="min-h-screen bg-gray-50">
+        <Header
+          currentView="dashboard"
+          onNavigate={() => {}} // Employees don't navigate
+          selectedEmployee={null}
+        />
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <EmployeePanel />
+        </main>
+      </div>
+    )
+  }
+
+  // Admin interface
+  if (user?.role !== 'admin') {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <h2 className="text-xl font-semibold text-gray-900">Access Denied</h2>
+          <p className="mt-2 text-gray-600">You don't have permission to access this area.</p>
+        </div>
+      </div>
+    )
   }
 
   function handleManageAttendance(employee: Employee) {
@@ -129,7 +159,10 @@ function AppContent() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {currentView === 'dashboard' ? (
-          <Dashboard onManageEmployee={handleManageAttendance} />
+          <AdminDashboard 
+            onManageEmployee={handleManageAttendance}
+            onAddEmployee={handleAddEmployee}
+          />
         ) : currentView === 'employees' ? (
           <EmployeeList
             onEditEmployee={handleEditEmployee}
