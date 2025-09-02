@@ -18,7 +18,7 @@ type AuthAction =
 
 interface AuthContextType extends AuthState {
   login: (data: LoginFormData) => Promise<boolean>
-  signup: (data: SignupFormData) => Promise<boolean>
+  signup: (data: SignupFormData, createEmployeeRecord?: (userId: string, empId: string, firstName: string, lastName: string, email: string) => void) => Promise<boolean>
   logout: () => void
 }
 
@@ -121,7 +121,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     }
   }
 
-  async function signup(data: SignupFormData): Promise<boolean> {
+  async function signup(data: SignupFormData, createEmployeeRecord?: (userId: string, empId: string, firstName: string, lastName: string, email: string) => void): Promise<boolean> {
     dispatch({ type: 'SIGNUP_START' })
     
     // Simulate API call
@@ -158,8 +158,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
     mockUsers.push({ ...newUser, password: data.password })
     
     // Auto-create employee record in the system
-    // This would trigger creation in the AppContext employee list
-    // For now, we'll handle this in the AppContext
+    if (createEmployeeRecord) {
+      createEmployeeRecord(newUser.id, empId, data.firstName, data.lastName, data.email)
+    }
     
     dispatch({ type: 'SIGNUP_SUCCESS', payload: newUser })
     localStorage.setItem('user', JSON.stringify(newUser))

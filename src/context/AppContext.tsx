@@ -1,6 +1,5 @@
 import { createContext, useContext, useReducer, ReactNode, useEffect } from 'react'
 import { Employee, AttendanceRecord } from '../types'
-import { useAuth } from './AuthContext'
 
 interface AppState {
   employees: Employee[]
@@ -14,9 +13,11 @@ type AppAction =
   | { type: 'ADD_ATTENDANCE'; payload: AttendanceRecord }
   | { type: 'UPDATE_ATTENDANCE'; payload: AttendanceRecord }
   | { type: 'DELETE_ATTENDANCE'; payload: string }
+  | { type: 'AUTO_CREATE_EMPLOYEE'; payload: { userId: string; empId: string; firstName: string; lastName: string; email: string } }
 
 interface AppContextType extends AppState {
   dispatch: React.Dispatch<AppAction>
+  createEmployeeRecord: (userId: string, empId: string, firstName: string, lastName: string, email: string) => void
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined)
@@ -61,6 +62,21 @@ function appReducer(state: AppState, action: AppAction): AppState {
         attendanceRecords: state.attendanceRecords.filter(
           record => record.id !== action.payload
         )
+      }
+    case 'AUTO_CREATE_EMPLOYEE':
+      // Auto-create employee record when new user signs up
+      const newEmployee: Employee = {
+        id: action.payload.userId,
+        empId: action.payload.empId,
+        firstName: action.payload.firstName,
+        lastName: action.payload.lastName,
+        role: 'Employee',
+        department: 'General',
+        reportingTo: null
+      }
+      return {
+        ...state,
+        employees: [...state.employees, newEmployee]
       }
     default:
       return state
@@ -174,8 +190,15 @@ interface AppProviderProps {
 export function AppProvider({ children }: AppProviderProps) {
   const [state, dispatch] = useReducer(appReducer, initialState)
 
+  function createEmployeeRecord(userId: string, empId: string, firstName: string, lastName: string, email: string) {
+    dispatch({
+      type: 'AUTO_CREATE_EMPLOYEE',
+      payload: { userId, empId, firstName, lastName, email }
+    })
+  }
+
   return (
-    <AppContext.Provider value={{ ...state, dispatch }}>
+    <AppContext.Provider value={{ ...state, dispatch, createEmployeeRecord }}>
       {children}
     </AppContext.Provider>
   )

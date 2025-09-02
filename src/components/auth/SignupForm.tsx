@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Eye, EyeOff, UserPlus } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
+import { useAppContext } from '../../context/AppContext'
 import { SignupFormData } from '../../types'
 
 interface SignupFormProps {
@@ -10,6 +11,7 @@ interface SignupFormProps {
 
 export function SignupForm({ onSwitchToLogin }: SignupFormProps) {
   const { signup, isLoading } = useAuth()
+  const { createEmployeeRecord } = useAppContext()
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
   const [signupError, setSignupError] = useState('')
@@ -25,7 +27,7 @@ export function SignupForm({ onSwitchToLogin }: SignupFormProps) {
 
   async function onSubmit(data: SignupFormData) {
     setSignupError('')
-    const success = await signup(data)
+    const success = await signup(data, createEmployeeRecord)
     if (!success) {
       setSignupError('User with this email already exists')
     }
